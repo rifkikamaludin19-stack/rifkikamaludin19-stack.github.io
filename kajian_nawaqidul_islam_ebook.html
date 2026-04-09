@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kajian Kitab Nawaqidul Islam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5f4f;
+            --accent-gold: #d4af37;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --background: #fdfbf7;
+            --surface: #ffffff;
+            --border: #e8e5df;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-primary);
+            background: var(--background);
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Cover Page */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 40px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, #1e4139 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 35px,
+                    rgba(255,255,255,0.02) 35px,
+                    rgba(255,255,255,0.02) 70px
+                );
+            pointer-events: none;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .ornament {
+            width: 80px;
+            height: 3px;
+            background: var(--accent-gold);
+            margin: 30px auto;
+        }
+
+        .cover h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .cover .subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-top: 20px;
+        }
+
+        .cover .author {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 40px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Content Sections */
+        .content-page {
+            background: var(--surface);
+            padding: 80px 60px;
+            margin: 40px 0;
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin: 60px 0 30px 0;
+            line-height: 1.3;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin: 45px 0 20px 0;
+            line-height: 1.4;
+        }
+
+        h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 35px 0 15px 0;
+        }
+
+        p {
+            margin: 20px 0;
+            text-align: justify;
+        }
+
+        strong {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        em {
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        /* Arabic Text */
+        .arabic {
+            font-family: 'Traditional Arabic', 'Arabic Typesetting', serif;
+            font-size: 28px;
+            direction: rtl;
+            text-align: center;
+            color: var(--primary-green);
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(to bottom, rgba(45, 95, 79, 0.03), rgba(45, 95, 79, 0.01));
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+
+        /* Lists */
+        ul {
+            margin: 25px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 35px;
+            margin: 15px 0;
+            line-height: 1.7;
+        }
+
+        ul li::before {
+            content: '▪';
+            position: absolute;
+            left: 10px;
+            color: var(--primary-green);
+            font-size: 20px;
+        }
+
+        /* Comparison Box */
+        .comparison {
+            background: linear-gradient(135deg, rgba(45, 95, 79, 0.05), rgba(45, 95, 79, 0.02));
+            border-left: 4px solid var(--primary-green);
+            padding: 30px 35px;
+            margin: 35px 0;
+            border-radius: 2px;
+        }
+
+        .comparison h4 {
+            margin-top: 0;
+            color: var(--primary-green);
+        }
+
+        /* Important Box */
+        .important-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.03));
+            border: 2px solid var(--accent-gold);
+            padding: 30px 35px;
+            margin: 35px 0;
+            border-radius: 4px;
+        }
+
+        .important-box h4 {
+            color: var(--accent-gold);
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, rgba(183, 65, 14, 0.06), rgba(183, 65, 14, 0.02));
+            border-left: 4px solid #b7410e;
+            padding: 30px 35px;
+            margin: 35px 0;
+            border-radius: 2px;
+        }
+
+        .warning-box h4 {
+            color: #b7410e;
+            margin-top: 0;
+        }
+
+        /* Numbered Sections */
+        .numbered-section {
+            margin: 25px 0;
+            padding-left: 45px;
+            position: relative;
+        }
+
+        .numbered-section h4 {
+            margin-top: 0;
+        }
+
+        .section-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-green);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(45, 95, 79, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Page Break for Print */
+        @media print {
+            .content-page {
+                page-break-inside: avoid;
+                box-shadow: none;
+                margin: 0;
+                padding: 40px 30px;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+
+            .cover {
+                page-break-after: always;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .content-page {
+                padding: 40px 25px;
+                margin: 20px 0;
+            }
+
+            .cover h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            h3 {
+                font-size: 21px;
+            }
+
+            .arabic {
+                font-size: 24px;
+                padding: 20px;
+            }
+
+            body {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Cover Page -->
+<div class="cover">
+    <div class="cover-content">
+        <h1>Kajian Kitab<br>Nawaqidul Islam</h1>
+        <div class="ornament"></div>
+        <p class="subtitle">Sepuluh Pembatal Keislaman</p>
+        <p class="author">Ustadz Abu Isa hafizhahullah</p>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="container">
+    <div class="content-page">
+        <h2>Pendahuluan: Urgensi Mempelajari Pembatal-Pembatal Islam</h2>
+
+        <p>Sebagaimana dalam pelaksanaan rukun Islam (salat, zakat, puasa, dan haji) terdapat hal-hal yang dapat membatalkannya, demikian juga dengan syahadat keislaman. Setiap muslim memahami bahwa untuk beribadah dengan sah, mereka harus mengetahui syarat, rukun, dan pembatalnya.</p>
+
+        <p>Namun menjadi hal yang sangat memprihatinkan: <strong>sangat sedikit kaum muslimin yang memahami bahwa syahadat keislamannya bisa batal</strong>, dan sedikit pula yang mempelajari hal ini.</p>
+
+        <div class="comparison">
+            <h4>Perbandingan Penting:</h4>
+            <ul>
+                <li>Pembatal salat → hanya membatalkan salat</li>
+                <li>Pembatal puasa → hanya membatalkan puasa</li>
+                <li>Pembatal wudu → membatalkan wudu dan salat</li>
+                <li><strong>Pembatal Islam → membatalkan SELURUH AMALAN</strong></li>
+            </ul>
+        </div>
+
+        <p>Jika demikian keadaannya, seharusnya seorang muslim <strong>lebih perhatian terhadap pembatal keislaman</strong> sebelum perhatian terhadap pembatal rukun Islam yang lain, karena dampaknya jauh lebih buruk.</p>
+
+        <h3>Tujuan Mempelajari Nawaqidul Islam</h3>
+
+        <div class="numbered-section">
+            <span class="section-number">1</span>
+            <h4>Untuk Diri Sendiri</h4>
+            <p>Menjaga diri dari jatuh ke dalam pembatal-pembatal Islam yang dapat menghapuskan seluruh amalan.</p>
+        </div>
+
+        <div class="numbered-section">
+            <span class="section-number">2</span>
+            <h4>Untuk Orang Lain</h4>
+            <p>Memberikan peringatan kepada sesama muslim agar meninggalkan hal-hal tersebut sebagai bentuk kasih sayang. Ini termasuk keikhlasan dalam menuntut ilmu, sebagaimana Imam Ahmad berkata: <em>"Ikhlas dalam menuntut ilmu adalah: (1) menghilangkan kejahilan dari diri sendiri, (2) menghilangkan kejahilan dari orang lain."</em></p>
+        </div>
+    </div>
+
+    <div class="content-page">
+        <h2>Nawaqidul Islam: Sepuluh Pembatal Keislaman</h2>
+
+        <p><strong>Kata Syekh Muhammad at-Tamimi rahimahullah:</strong></p>
+
+        <div class="arabic">اِعْلَمْ أَنَّ نَوَاقِضَ الإِسْلَامِ عَشَرَةٌ</div>
+
+        <p style="text-align: center; font-style: italic; margin-top: -10px;">"Ketahuilah bahwa yang membatalkan keislaman ada sepuluh perkara."</p>
+
+        <div class="important-box">
+            <h4>Catatan Penting:</h4>
+            <ul>
+                <li>Jumlah 10 ini <strong>bukan pembatasan</strong>, tetapi yang <strong>paling berbahaya dan paling sering terjadi</strong></li>
+                <li>Dengan memahami 10 pembatal ini, dapat dijadikan acuan untuk memahami pembatal lainnya</li>
+            </ul>
+        </div>
+
+        <h3>Tiga Tempat Terjadinya Pembatal Islam</h3>
+
+        <p>Pembatal keislaman tidak keluar dari tiga tempat:</p>
+
+        <div class="numbered-section">
+            <span class="section-number">1</span>
+            <h4>Di Hati - berupa keyakinan atau amalan hati</h4>
+        </div>
+
+        <div class="numbered-section">
+            <span class="section-number">2</span>
+            <h4>Di Lisan - berupa ucapan tertentu</h4>
+        </div>
+
+        <div class="numbered-section">
+            <span class="section-number">3</span>
+            <h4>Di Perbuatan - berupa perbuatan anggota badan</h4>
+        </div>
+
+        <p>Sebagaimana iman menurut Ahlus Sunnah wal Jama'ah tersusun dari tiga komponen:</p>
+
+        <ul>
+            <li><span class="arabic" style="display: inline; font-size: 22px; background: none; padding: 0; margin: 0;">اعتقاد بالجنان</span> - keyakinan hati</li>
+            <li><span class="arabic" style="display: inline; font-size: 22px; background: none; padding: 0; margin: 0;">إقرار باللسان</span> - ucapan lisan</li>
+            <li><span class="arabic" style="display: inline; font-size: 22px; background: none; padding: 0; margin: 0;">عمل بالأركان</span> - perbuatan anggota badan</li>
+        </ul>
+
+        <p>Maka hilangnya iman juga bisa terjadi karena salah satu dari ketiga hal ini.</p>
+    </div>
+
+    <div class="content-page">
+        <h2>Dua Macam Pengkafiran</h2>
+
+        <h3>1. Takfir Mutlaq (<span class="arabic" style="display: inline; font-size: 22px; background: none; padding: 0; margin: 0;">التكفير المطلق</span>)</h3>
+
+        <p><strong>Definisi:</strong> Mengkafirkan siapa saja yang ada padanya pembatal keislaman secara umum, <strong>tanpa menunjuk orang tertentu</strong>.</p>
+
+        <h4>Contoh:</h4>
+        <ul>
+            <li>"Barang siapa yang meyakini demikian, maka dia kafir"</li>
+            <li>"Barang siapa yang mengatakan demikian, maka dia kafir"</li>
+            <li>"Barang siapa yang berbuat demikian, maka dia kafir"</li>
+        </ul>
+
+        <p><strong>Syarat:</strong> Hanya membutuhkan <strong>dalil yang sahih</strong> dari Al-Qur'an atau hadis yang menyatakan bahwa keyakinan/perkataan/perbuatan tersebut merupakan kekufuran.</p>
+
+        <p><strong>Tujuan:</strong> Sebagai <strong>peringatan umum</strong> (warning) bagi siapa saja yang ada padanya, bukan untuk menunjuk individu tertentu.</p>
+
+        <h3>2. Takfir Mu'ayyan (<span class="arabic" style="display: inline; font-size: 22px; background: none; padding: 0; margin: 0;">التكفير المعين</span>)</h3>
+
+        <p><strong>Definisi:</strong> Mengkafirkan dengan <strong>menunjuk orang tertentu</strong> (si A, si B, si C).</p>
+
+        <h4>Syarat-syarat:</h4>
+
+        <div class="numbered-section">
+            <span class="section-number">A</span>
+            <h4>Harus Ada Dalil</h4>
+            <p>Dalil dari Al-Qur'an atau Sunnah bahwa perkataan/perbuatan tersebut merupakan kekufuran.</p>
+        </div>
+
+        <div class="numbered-section">
+            <span class="section-number">B</span>
+            <h4>Syarat-syarat Terpenuhi (<span class="arabic" style="display: inline; font-size: 20px; background: none; padding: 0; margin: 0;">الشروط</span>)</h4>
+            
+            <div style="margin-left: 20px;">
+                <h4 style="font-size: 18px; margin-top: 25px;">1. Sudah Baligh dan Berakal</h4>
+                <ul>
+                    <li>Bukan anak-anak (di bawah 15 tahun Hijriah)</li>
+                    <li>Bukan orang gila/hilang ingatan</li>
+                </ul>
+
+                <h4 style="font-size: 18px; margin-top: 25px;">2. Dilakukan Atas Kemauan Sendiri</h4>
+                <ul>
+                    <li>Bukan karena dipaksa</li>
+                    <li>Atas kehendak dan pilihannya sendiri</li>
+                </ul>
+
+                <h4 style="font-size: 18px; margin-top: 25px;">3. Telah Sampai Ilmu dan Tegak Hujjah</h4>
+                <ul>
+                    <li>Sudah sampai kepadanya ilmu</li>
+                    <li>Sudah tegak hujjah (argumentasi syar'i)</li>
+                    <li>Bukan orang yang jahil (tidak tahu)</li>
+                    <li><strong>Catatan:</strong> Ada kasus-kasus tertentu di mana alasan "tidak tahu" tidak diterima (seperti zina yang hukumnya <span class="arabic" style="display: inline; font-size: 20px; background: none; padding: 0; margin: 0;">معلوم بالضرورة من الدين</span> - diketahui pasti dalam agama)</li>
+                </ul>
+
+                <h4 style="font-size: 18px; margin-top: 25px;">4. Bukan Karena Salah Paham atau Takwil</h4>
+                <ul>
+                    <li>Pahamnya benar, tidak ada kesalahan interpretasi</li>
+                    <li>Tidak ada takwil yang keliru</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="numbered-section">
+            <span class="section-number">C</span>
+            <h4>Tidak Ada Mawani' (Penghalang)</h4>
+            <p>Mawani' adalah kebalikan dari syarat-syarat di atas:</p>
+            <ul>
+                <li>Masih anak-anak = penghalang</li>
+                <li>Gila = penghalang</li>
+                <li>Dipaksa = penghalang</li>
+                <li>Jahil (tidak tahu) = penghalang</li>
+                <li>Takwil/salah paham = penghalang</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content-page">
+        <div class="warning-box">
+            <h4>Peringatan Penting</h4>
+            
+            <h4 style="margin-top: 30px; color: var(--text-primary);">Siapa yang Berwenang Melakukan Takfir Mu'ayyan?</h4>
+            
+            <p><strong>Bukan ranah orang awam seperti kita!</strong></p>
+
+            <p>Kemampuan menganalisa seseorang secara spesifik adalah ranah:</p>
+            <ul>
+                <li><strong>Para ulama</strong> yang memiliki kemampuan analisis mendalam</li>
+                <li><strong>Penguasa</strong> yang memiliki kewenangan hukum</li>
+            </ul>
+
+            <h4 style="margin-top: 30px; color: var(--text-primary);">Konsekuensi Pengkafiran:</h4>
+            <ul>
+                <li>Orang yang dikafirkan (murtad) diminta bertobat</li>
+                <li>Jika tidak bertobat → dieksekusi secara hukum Islam</li>
+                <li>Diperlakukan sebagai orang kafir, bukan muslim lagi</li>
+            </ul>
+
+            <h4 style="margin-top: 30px; color: var(--text-primary);">Yang Boleh Kita Lakukan:</h4>
+            <ul>
+                <li>Meyakini dalam hati (jika yakin syarat terpenuhi dan mawani' tidak ada)</li>
+                <li><strong>Tidak boleh mengiklankan</strong> kepada publik</li>
+                <li>Jika dekat dengan orangnya: menasihati bahwa ucapan/perbuatannya termasuk pembatal Islam</li>
+                <li>Menyampaikan dalilnya</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="content-page">
+        <h2>Penutup</h2>
+
+        <p>Mudah-mudahan kajian ini memberikan motivasi untuk:</p>
+
+        <div class="numbered-section">
+            <span class="section-number">1</span>
+            <p><strong>Khawatir</strong> akan terjatuh ke dalam pembatal Islam</p>
+        </div>
+
+        <div class="numbered-section">
+            <span class="section-number">2</span>
+            <p><strong>Serius mempelajari</strong> secara mendalam</p>
+        </div>
+
+        <div class="numbered-section">
+            <span class="section-number">3</span>
+            <p><strong>Menjauhi</strong> dengan sungguh-sungguh</p>
+        </div>
+
+        <div class="numbered-section">
+            <span class="section-number">4</span>
+            <p><strong>Tidak cuek</strong> - karena sikap cuek termasuk salah satu pembatal Islam</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px; padding: 40px 0; border-top: 1px solid var(--border);">
+            <p style="font-size: 20px; color: var(--primary-green); margin-bottom: 10px;">Semoga Allah <span class="arabic" style="display: inline; font-size: 24px; background: none; padding: 0; margin: 0;">ﷻ</span> menganugerahkan kepada kita</p>
+            <p style="font-size: 20px; color: var(--primary-green);">taufik dan hidayah untuk senantiasa berada di jalan</p>
+            <p style="font-size: 20px; color: var(--primary-green);">yang dicintai dan diridai-Nya.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
